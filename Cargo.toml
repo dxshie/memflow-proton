@@ -1,0 +1,33 @@
+[package]
+name = "memflow-proton"
+version = "0.1.0"
+edition = "2024"
+description = "Introspect Wine/Proton processes and environments through memflow"
+license = "MIT"
+keywords = ["memflow", "wine", "proton", "introspection", "memory"]
+categories = ["development-tools::debugging", "os::linux-apis"]
+
+[features]
+default = ["native"]
+# Local Linux backend (memflow-native) plus host-side helpers that read /proc.
+native = ["dep:memflow-native"]
+
+[dependencies]
+log = "0.4"
+memflow = "0.2.4"
+memflow-native = { version = "0.2.6", optional = true }
+thiserror = "2"
+
+[dev-dependencies]
+env_logger = "0.11"
+
+[[example]]
+name = "wine_ps"
+required-features = ["native"]
+
+[[example]]
+name = "wine_inspect"
+required-features = ["native"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
